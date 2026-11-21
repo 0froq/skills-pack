@@ -4,7 +4,7 @@ description: Draft a PR title and description for a GitHub repo, mainly upstream
 license: MIT
 metadata:
   author: froQ
-  version: "0.5.1"
+  version: "0.6.0"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -76,7 +76,8 @@ the only section every PR needs.
 **Evidence.** Required for verify, optional otherwise. The ladder and the
 honesty rules are below. Name it whatever the template names it (`Test`,
 `Testing`, `Verification`), and `### Evidence` when the template has no slot.
-One heading, never two.
+One heading, never two. When the PR adds or changes tests, this section opens
+with the test list from `Tests` below.
 
 **Options.** Required for discuss. A table of what was considered, the cost of
 each, and which one this PR takes. Include the option of doing nothing. The
@@ -175,16 +176,33 @@ What keeps it honest:
 - **Two unrelated fixes get two proofs.** One capture cannot cover both.
 - **"Before" is live.** Production, the base branch, or the last deploy. Never
   a reverted or stashed copy dressed up as before.
-- **No test counts.** "240 tests pass, 5 added" is a self-assigned grade, and CI
-  already shows it. Name the specific test and what it does: the case that fails
-  before and passes after. Coverage percentages and file counts are the same
-  trap.
+- **No test counts.** "240 tests pass, 5 added" is a self-assigned grade, and
+  CI already shows it. The count is not the list: name the tests in `Tests`
+  above, and the case that fails before and passes after. Coverage percentages
+  and file counts are the same trap.
 - **Say what did not happen.** A check that failed, a number that got worse, a
   part nobody ran yet.
 - **Never commit captures.** Screenshots and recordings go to froQ to attach, or
   into the PR body by hand. They do not belong in the branch.
 - **Security fixes are the exception.** No working exploit in a public PR. Keep
   the reproduction private until the fix ships.
+
+### Tests
+
+The Test section lists the tests. Name every test this PR adds or changes and
+what it pins down. A reviewer cannot read the diff and tell which behaviors are
+now covered, and a green CI check tells them nothing either. The list does.
+
+For a fix, the regression test carries the most weight of anything in the body.
+Say which added test fails on the base branch and passes here, and name the case
+it fixes in the same sentence. That is the argument that the bug stays fixed.
+
+Use the names as they appear in the diff, file and test name, so a reviewer
+finds them in two clicks. A paraphrase costs them a search.
+
+A behavior in the diff with no test gets one before the PR, or one line saying
+why it cannot have one. froQ works test first, so a fix without a regression
+test reads as unfinished rather than as a careful small change.
 
 ## Browser captures
 

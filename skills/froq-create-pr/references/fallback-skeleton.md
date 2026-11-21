@@ -43,9 +43,10 @@ file or at the repo's own skeleton.
 2. **What changed and why**, under `### Description`.
 3. **What shows it works**, under `### Test`.
 
-`### Test` carries evidence, not counts. Paste the real command output, the two
-sides of a bug, or the measured numbers. "Loaded tests pass" is not content.
-The full ladder and the honesty rules are in the skill body.
+`### Test` opens with the tests this PR adds or changes, named as they appear in
+the diff, and for a fix the one that fails on the base branch. Then paste the
+real output. It carries evidence, not counts. "Loaded tests pass" is not
+content. The full rules are in the skill body, under `Tests`.
 
 ## Default skeleton
 
@@ -61,7 +62,7 @@ Fixes #N
 
 ### Test
 
-<!-- real output / both sides / measurements -->
+<!-- tests added, then real output / both sides / measurements -->
 ```
 
 Use `Related to #N` or `Refs #N` instead of `Fixes #N` when the PR should not
