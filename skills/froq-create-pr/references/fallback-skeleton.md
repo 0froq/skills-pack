@@ -43,8 +43,8 @@ file or at the repo's own skeleton.
 2. **What changed and why**, under `### Description`.
 3. **What shows it works**, under `### Test`.
 
-`### Test` opens with the tests this PR adds or changes, named as they appear in
-the diff, and for a fix the one that fails on the base branch. Then paste the
+`### Test` opens with a short summary of the tests this PR adds, grouped by
+behavior, and for a fix the one that fails on the base branch. Then paste the
 real output. It carries evidence, not counts, and not a list of the repo's own
 checks passing. "Loaded tests pass" and "`vp check` passes" are not content.
 The full rules are in the skill body, under `Tests`.

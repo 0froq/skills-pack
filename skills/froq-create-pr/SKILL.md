@@ -4,7 +4,7 @@ description: Draft a PR title and description for a GitHub repo, mainly upstream
 license: MIT
 metadata:
   author: froQ
-  version: "0.8.0"
+  version: "0.8.1"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -183,9 +183,9 @@ What keeps it honest:
   reports the baseline, which nobody doubted. Report what CI cannot: the before
   and after, the manual path, the one new test.
 - **No test counts.** "240 tests pass, 5 added" is a self-assigned grade, and
-  CI already shows it. The count is not the list: name the tests in `Tests`
-  above, and the case that fails before and passes after. Coverage percentages
-  and file counts are the same trap.
+  CI already shows it. The count is not the summary either: describe what the
+  new cases cover in `Tests` above, and the one that fails before and passes
+  after. Coverage percentages and file counts are the same trap.
 - **Say what did not happen.** A check that failed, a number that got worse, a
   part nobody ran yet.
 - **Never commit captures.** Screenshots and recordings go to froQ to attach, or
@@ -195,16 +195,17 @@ What keeps it honest:
 
 ### Tests
 
-The Test section lists the tests. Name every test this PR adds or changes and
-what it pins down. A reviewer cannot read the diff and tell which behaviors are
-now covered, and a green CI check tells them nothing either. The list does.
+Summarize the coverage the PR adds. One or two sentences per group of related
+cases. The reviewer wants to know which behaviors are now pinned down, and a
+row of test names does not give them that at a glance. A per-test inventory
+reads as padding.
 
-For a fix, the regression test carries the most weight of anything in the body.
-Say which added test fails on the base branch and passes here, and name the case
-it fixes in the same sentence. That is the argument that the bug stays fixed.
+Group by behavior, not by file. `Parser: nested interpolation, multi-line
+heredoc, and CRLF input` beats four lines for four `it` blocks.
 
-Use the names as they appear in the diff, file and test name, so a reviewer
-finds them in two clicks. A paraphrase costs them a search.
+For a fix, name the regression test: the case that fails on the base branch and
+passes here. That one is worth its name, because it is the argument that the bug
+stays fixed.
 
 A behavior in the diff with no test gets one before the PR, or one line saying
 why it cannot have one. froQ works test first, so a fix without a regression
