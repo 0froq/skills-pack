@@ -1,10 +1,10 @@
 ---
 name: froq-workbench
-description: "froQ's environment rules: toolchain (mo, mise, cf), directory conventions (~/code/<owner>/<repo>), machine names (Mini/Air), hard boundaries (no school resources, silent tests). Use when installing tools, running commands, deploying, or cloning repos."
+description: "froQ's environment rules: toolchain (mo, mise, cf), directory conventions (~/code/<owner>/<repo>), worktree layout, machine names (Mini/Air), hard boundaries (no school resources, silent tests). Use when installing tools, running commands, deploying, cloning repos, or starting a branch."
 license: MIT
 metadata:
   author: froQ
-  version: "0.1.0"
+  version: "0.2.0"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -23,6 +23,7 @@ or "how a repo is created" (`froq-create-repo` / `froq-stack`).
 | Cloudflare deploy | `cf` (may migrate to `void` later) | wrangler |
 | Repo state before touching | `~/code/.sync/INDEX`, read one line | read a full snapshot |
 | Package manager | pnpm (default for all repos) | npm / yarn |
+| Branch work | `git worktree` under `~/code/<owner>/.worktrees/` | switching branches in the main clone |
 
 ## Directories and machines
 
@@ -34,6 +35,36 @@ or "how a repo is created" (`froq-create-repo` / `froq-stack`).
   the machine before operating and never mix contexts.
 - Source of truth for agent/dotfiles config lives in
   `~/code/0froq/dotfiles` (managed by the `dots` CLI).
+
+## Worktrees
+
+Work happens in worktrees, one per branch. The clone at
+`~/code/<owner>/<repo>` stays on the default branch and stays clean. Several
+issues or PRs in one repo at the same time is the normal case, and branch
+switching in a shared checkout is what breaks it.
+
+- **Location**: `~/code/<owner>/.worktrees/<repo>@<branch>`. Hidden dir beside
+  the repos, so `mo list` and `mo clone` ignore it. Never
+  `~/code/<owner>/<repo>-<branch>`, which `mo` would list as its own repo, and
+  never inside the main checkout.
+- **Create** from the main checkout:
+  `git worktree add -b <branch> ~/code/<owner>/.worktrees/<repo>@<branch> upstream/main`.
+  Objects and refs are shared, so one `git fetch` in the main checkout serves
+  every worktree.
+- **One branch, one writer.** Two agents share a worktree only if one of them
+  is reading.
+- **The main checkout does** fetch, `worktree add/remove`, and reading. No edits,
+  no branch checkout, no stash. It has to stay clean, untracked files included,
+  or `pi-subagents` refuses `worktree: true`.
+- **`mo cd` inside a worktree** resolves to `~/code`, so cd by path there.
+- **Paseo-made worktrees** live under `~/.paseo/worktrees` and Paseo archives
+  them. Leave those where Paseo puts them.
+- **Cleanup** after merge: `git worktree remove <path>`, then `git branch -d`.
+  Never `rm -rf` a worktree directory, that leaves stale metadata behind. Never
+  remove one with unpushed commits.
+- **Cost**: `node_modules` is per worktree. The pnpm store is shared, so the
+  install is quick but not free, and `.env` / `.dev.vars` / local config get
+  copied into each one. That is the price of parallel branches.
 
 ## Boundaries
 

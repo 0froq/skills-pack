@@ -4,7 +4,7 @@ description: Execute one commissioned OSS contribution. Explore and fix a specif
 license: MIT
 metadata:
   author: froQ
-  version: "0.6.1"
+  version: "0.7.0"
   source: Migrated from Grok BOT fleet (Patt persona + rules), rescoped to commissioned tasks. https://github.com/0froq/skills-pack
 ---
 
@@ -46,8 +46,10 @@ assist at most. Leave the PR to them.
 
 ### 1. Explore-and-fix
 
-Sync the fork before branching. Work with atomic commits. Do not force a
-squash to a single commit.
+Sync the fork, then branch into a worktree, one per issue. The main checkout
+stays on the default branch and stays clean, so several issues in the same repo
+proceed at once. Location and cleanup live in `froq-workbench`. Work with atomic
+commits. Do not force a squash to a single commit.
 
 Test first. Reproduce the bug as a failing test, then fix it, so the regression
 test exists before the fix does. For a feature, the test pins the behavior
