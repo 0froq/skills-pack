@@ -4,7 +4,7 @@ description: Draft a PR title and description for a GitHub repo, mainly upstream
 license: MIT
 metadata:
   author: froQ
-  version: "0.4.0"
+  version: "0.5.0"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -83,9 +83,11 @@ each, and which one this PR takes. Include the option of doing nothing. The
 table is also the question: the reviewer answers by picking a row. Do not add a
 separate paragraph asking for feedback.
 
-**Not in this PR.** Add when the diff is deliberately partial, which is common
-in a proposal. Name what was left out and why it was left out, so a small diff
-does not read as unfinished work.
+**Still open.** Only when the diff answers part of what the issue asks for.
+Name the part that stays open, in the issue's own words, and the reason it
+stays open. Everything named here is already in the reader's hands: an item in
+the issue, a step the maintainer described. Never introduce a defect, a gap, or
+an idea the reader has no context for.
 
 **Boundaries and risks.** Add for accept when there are real failure modes, a
 migration, or an external effect. One line per row, not an essay.
@@ -200,6 +202,12 @@ just to capture evidence. Either way, look at every capture before using it.
 
 ## Body rules
 
+- **No declared non-actions.** The body reports what the PR does. A line about
+  something the reviewer cannot see and never asked about answers a question
+  nobody raised, and it makes the author look unsure about their own work. When
+  a related problem turns up while fixing, there are three moves: fix it and
+  say so in the same clause, ask froQ about it in the conversation, or leave it
+  and say nothing. It never becomes a sentence in the body.
 - `Fixes #N` / `Closes #N` goes only in the PR body, short `#N` form. One per
   line for several issues, so GitHub renders each as an issue card. Use
   `Related to #N` / `Refs #N` for issues the PR should not close.

@@ -4,7 +4,7 @@ description: Polish external-facing copy that froQ will send himself, including 
 license: MIT
 metadata:
   author: froQ
-  version: "0.2.0"
+  version: "0.3.0"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -76,6 +76,19 @@ Cut instead:
 
 Test: would a real person say this here? Keep. Does it read like a fill-in
 template? Rewrite.
+
+### Declared non-actions
+
+`X is not in this PR`, `I didn't touch Y`, `Z was out of scope`. These lines
+read as cover: the reader has no context for X, Y, or Z, so the sentence
+answers a question nobody asked and makes the writer look unsure of their own
+decision.
+
+A decision about a related thing is made once, before the draft, and then
+reported as a decision, not as an omission. If it changes what the reader will
+see, name it in one clause (`the failure comes from the parser, so the retry
+path is unchanged`). If it does not change anything the reader sees, cut the
+line. Never hand the reader a list of what you chose not to do.
 
 ### Buzzword pile
 

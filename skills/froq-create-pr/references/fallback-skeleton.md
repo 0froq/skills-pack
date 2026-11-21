@@ -30,7 +30,7 @@ file or at the repo's own skeleton.
 1. The summary section, named as the template names it when it has a name for
    it (`Description`, `Summary`, `What changed`).
 2. The analysis sections that apply: `### Options`, `### Evidence`, a
-   `Not in this PR` line, risks.
+   `Still open` line, risks.
 3. The template's own requirements, verbatim: checklists, type-of-change boxes,
    screenshot slots.
 
@@ -79,8 +79,9 @@ only the floor.
 - **`### Options`** for a proposal. A table of what was considered, the cost of
   each, and which one this PR takes. Include doing nothing. The table is the
   question, so no separate "please give feedback" paragraph.
-- **A `Not in this PR` line** when the diff is deliberately partial. Name what
-  was left out and why, so a small diff does not read as unfinished.
+- **A `Still open` line** when the diff answers part of what the issue asks
+  for. Name the part of the issue that stays open, in the issue's own words,
+  and why. Never a thing the reader has no context for.
 - **A risks or migration note** when there are real failure modes, a migration,
   or an external effect.
 

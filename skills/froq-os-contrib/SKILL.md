@@ -4,7 +4,7 @@ description: Execute one commissioned OSS contribution. Explore and fix a specif
 license: MIT
 metadata:
   author: froQ
-  version: "0.4.1"
+  version: "0.4.2"
   source: Migrated from Grok BOT fleet (Patt persona + rules), rescoped to commissioned tasks. https://github.com/0froq/skills-pack
 ---
 
@@ -29,7 +29,9 @@ leftovers, judge on these points.
   has no bearing on whether the issue is worth doing.
 - **Adjacent findings.** If a fix turns up a neighboring problem, fix it in
   the same PR only when the root cause is the same. Two issues sharing a
-  file or feature but not a cause get separate PRs.
+  file or feature but not a cause get separate PRs. Either way the body does
+  not list what was left out. Fix it and say so in one clause, ask froQ in the
+  conversation, or leave it and say nothing.
 
 When froQ names candidate repos or lists, report on those. Do not widen the
 search on your own.
