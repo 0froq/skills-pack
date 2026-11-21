@@ -45,8 +45,9 @@ file or at the repo's own skeleton.
 
 `### Test` opens with the tests this PR adds or changes, named as they appear in
 the diff, and for a fix the one that fails on the base branch. Then paste the
-real output. It carries evidence, not counts. "Loaded tests pass" is not
-content. The full rules are in the skill body, under `Tests`.
+real output. It carries evidence, not counts, and not a list of the repo's own
+checks passing. "Loaded tests pass" and "`vp check` passes" are not content.
+The full rules are in the skill body, under `Tests`.
 
 ## Default skeleton
 

@@ -4,7 +4,7 @@ description: Draft a PR title and description for a GitHub repo, mainly upstream
 license: MIT
 metadata:
   author: froQ
-  version: "0.7.0"
+  version: "0.8.0"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -156,7 +156,8 @@ froQ wrote himself means the skill was not used, and neither sentence applies.
 ## Evidence
 
 A body that describes a change is a claim. Reviewers of agent-written code have
-mostly the body to judge by, so show the change instead of asserting it.
+mostly the body to judge by, so show the change instead of asserting it. The bar
+is what CI cannot tell them.
 
 Use the strongest form available:
 
@@ -176,6 +177,11 @@ What keeps it honest:
 - **Two unrelated fixes get two proofs.** One capture cannot cover both.
 - **"Before" is live.** Production, the base branch, or the last deploy. Never
   a reverted or stashed copy dressed up as before.
+- **A check that already runs everywhere is not evidence.** Lint, typecheck,
+  the build, the unit and integration suites, `vp check` and friends: the repo
+  runs them on every PR and CI reports the result. "These pass on the branch"
+  reports the baseline, which nobody doubted. Report what CI cannot: the before
+  and after, the manual path, the one new test.
 - **No test counts.** "240 tests pass, 5 added" is a self-assigned grade, and
   CI already shows it. The count is not the list: name the tests in `Tests`
   above, and the case that fails before and passes after. Coverage percentages
@@ -263,6 +269,8 @@ one line he cannot reconstruct from the diff, in a form the repo has to accept.
 - Never delete a heading the template requires, and never check a box that was
   not verified.
 - No unrequested prefix in the title. The repo's own shape decides.
+- No line reporting that the repo's own checks pass. The green check marks
+  belong to CI.
 - No PR description pasted into URL params.
 - No test counts, coverage percentages, or file counts presented as evidence.
 - No upstream issue mentions in commits.
