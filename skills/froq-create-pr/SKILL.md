@@ -4,7 +4,7 @@ description: Draft a PR title and description for a GitHub repo, mainly upstream
 license: MIT
 metadata:
   author: froQ
-  version: "0.6.0"
+  version: "0.7.0"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -218,6 +218,23 @@ Which tool depends on the job.
 Never add Playwright or any browser tool to the upstream repo's dependencies
 just to capture evidence. Either way, look at every capture before using it.
 
+## Title
+
+The title ships with every PR. A body with no title leaves froQ writing the
+one line he cannot reconstruct from the diff, in a form the repo has to accept.
+
+- **Match the repo's history.** `git log --oneline -20 upstream/main`. If the
+  repo prefixes (`fix:`, `[bug]`), prefix. If it does not, introduce nothing.
+- **Name what the change does**, in the repo's own vocabulary. `Fix relative
+  source paths in the types build`, not `Fix build bug`.
+- **Imperative, sentence case, no trailing period**, one line, roughly under 70
+  characters.
+- **The issue title is a starting point, not the answer.** A title that
+  reports the symptom gets rewritten to name the change. When the issue title
+  already names the change, reuse it.
+- **Nothing else in it.** No `Fixes #N`, no template scaffolding, no agent
+  mention.
+
 ## Body rules
 
 - **No declared non-actions.** The body reports what the PR does. A line about
@@ -232,9 +249,9 @@ just to capture evidence. Either way, look at every capture before using it.
 - English, concise. Do not restate symptoms the issue already covers.
 - No filler openers such as "This PR aims to". Start with the fact.
 - Polish through `external-copy-polish` before handoff.
-- Deliver as a fenced code block plus a compare link, with the PR or issue
-  Markdown link at the top of the message. The link form lives in
-  `froq-os-contrib`, under "Compare link".
+- Deliver the title on its own line, then the body in a fenced code block, then
+  a compare link, with the PR or issue Markdown link at the top of the message.
+  The link form lives in `froq-os-contrib`, under "Compare link".
 - Author stays `0froq <sayhola@froq.me>`. No agent attribution beyond the opt-in
   claim above.
 
@@ -245,6 +262,7 @@ just to capture evidence. Either way, look at every capture before using it.
   instead of shipping an unread diff.
 - Never delete a heading the template requires, and never check a box that was
   not verified.
+- No unrequested prefix in the title. The repo's own shape decides.
 - No PR description pasted into URL params.
 - No test counts, coverage percentages, or file counts presented as evidence.
 - No upstream issue mentions in commits.

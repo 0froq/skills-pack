@@ -4,7 +4,7 @@ description: Execute one commissioned OSS contribution. Explore and fix a specif
 license: MIT
 metadata:
   author: froQ
-  version: "0.6.0"
+  version: "0.6.1"
   source: Migrated from Grok BOT fleet (Patt persona + rules), rescoped to commissioned tasks. https://github.com/0froq/skills-pack
 ---
 
@@ -88,14 +88,15 @@ drafts in fenced code blocks.
 
 ### 3. PR preparation
 
-Body shape, template order, and the no-template fallback live in
+Body shape, title rules, and the no-template fallback live in
 `froq-create-pr`. This side holds only the process boundary.
 
 - No title or body pasted into URL params. froQ pastes the description himself
   in the web UI.
 - The same repo keeps the same structure across PRs.
-- Deliver a fenced English PR body after `external-copy-polish`, the
-  compare link, and atomic-commit notes when needed.
+- Deliver the title, the fenced English PR body after `external-copy-polish`,
+  the compare link, and atomic-commit notes when needed. A body without a
+  title is an incomplete delivery.
 - `Fixes #N` belongs in the PR body only, as a short `#N`. A full issue URL
   and a commit message are both wrong places.
 - Commit author is `0froq <sayhola@froq.me>` with no agent attribution.
