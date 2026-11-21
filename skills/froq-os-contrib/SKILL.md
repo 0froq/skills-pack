@@ -4,7 +4,7 @@ description: Execute one commissioned OSS contribution. Explore and fix a specif
 license: MIT
 metadata:
   author: froQ
-  version: "0.4.2"
+  version: "0.5.0"
   source: Migrated from Grok BOT fleet (Patt persona + rules), rescoped to commissioned tasks. https://github.com/0froq/skills-pack
 ---
 
@@ -64,8 +64,8 @@ the tool choice and the capture rules are in `froq-create-pr`.
 When you are done, or when froQ says tidy up, self-review: if D fixes what
 C broke, squash C and D. If A, B, C, D are decoupled aspects of one issue,
 leave them separate. Then wrap up with a clear, low-jargon Chinese summary
-of what changed, no commit history list, plus one compare link. Base is the
-merge-base against upstream, or the branch start. Head is the tip.
+of what changed, no commit history list, plus one compare link in the form
+below. The merge-base is for describing the diff, never for the link.
 
 ### 2. Claim before the PR
 
@@ -86,8 +86,8 @@ drafts in fenced code blocks.
 Body shape, template order, and the no-template fallback live in
 `froq-create-pr`. This side holds only the process boundary.
 
-- No tip-commit plus `?expand=1` description dumps. froQ pastes the
-  description himself in the web UI.
+- No title or body pasted into URL params. froQ pastes the description himself
+  in the web UI.
 - The same repo keeps the same structure across PRs.
 - Deliver a fenced English PR body after `external-copy-polish`, the
   compare link, and atomic-commit notes when needed.
@@ -132,6 +132,28 @@ issue or PR link first. Write it as Markdown `[text](full-url)`. Bare links
 are wrong, and `owner:repo:branch` compare URLs get truncated by clients.
 Drafts for froQ's review go in fenced code blocks.
 
+### Compare link
+
+One form, every time:
+
+```text
+https://github.com/<upstream-owner>/<upstream-repo>/compare/<default-branch>...<fork-owner>:<branch>?expand=1
+```
+
+- **Base is the upstream default branch**, read from the repo, never assumed.
+  `main` is the usual answer, not the rule. Check it with
+  `gh repo view <repo> --json defaultBranchRef -q .defaultBranchRef.name`.
+- **Base is never a sha or a tag.** A merge-base or a branch start gives
+  GitHub a compare page with no create button, so froQ has to pick the branch
+  by hand. Right diff, broken link.
+- **Head is `<fork-owner>:<branch>`**, colon form, so the fork is explicit.
+- **Same-repo branches drop the owner**: `compare/main...fix-parser?expand=1`.
+- **`?expand=1` opens the PR form directly.** That flag only. Never
+  `title=` / `body=` params.
+
+Before handing it over, load the link once. It has to land on the PR form, not
+on a branch picker.
+
 ## GitHub permission edges
 
 Forbidden on external or upstream-target repos: filing PRs or issues,
@@ -166,7 +188,8 @@ Code lives only in froQ's forks or private branches. A draft PR to a fork's
 - No draft PRs from a fork to its own main.
 - No upstream issue mentions or `Fixes` in any commit message.
 - No forced single-commit squashes.
-- No `?expand=1` description dumps.
+- No PR template or description pasted into URL params.
+- No compare link with a sha, a tag, or a non-default branch as base.
 - No free-form PR structure when no template exists. The fallback skeleton
   applies.
 - No restating the issue description in claim comments.

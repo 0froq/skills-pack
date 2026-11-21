@@ -4,7 +4,7 @@ description: Draft a PR title and description for a GitHub repo, mainly upstream
 license: MIT
 metadata:
   author: froQ
-  version: "0.5.0"
+  version: "0.5.1"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -214,8 +214,9 @@ just to capture evidence. Either way, look at every capture before using it.
 - English, concise. Do not restate symptoms the issue already covers.
 - No filler openers such as "This PR aims to". Start with the fact.
 - Polish through `external-copy-polish` before handoff.
-- Deliver as a fenced code block plus a compare link (base = merge-base, head =
-  tip), with the PR or issue Markdown link at the top of the message.
+- Deliver as a fenced code block plus a compare link, with the PR or issue
+  Markdown link at the top of the message. The link form lives in
+  `froq-os-contrib`, under "Compare link".
 - Author stays `0froq <sayhola@froq.me>`. No agent attribution beyond the opt-in
   claim above.
 
@@ -226,7 +227,7 @@ just to capture evidence. Either way, look at every capture before using it.
   instead of shipping an unread diff.
 - Never delete a heading the template requires, and never check a box that was
   not verified.
-- No tip-commit + `?expand=1` description dumps.
+- No PR description pasted into URL params.
 - No test counts, coverage percentages, or file counts presented as evidence.
 - No upstream issue mentions in commits.
 - **No reading-guide block.** A "where to look" section is easy to write as
