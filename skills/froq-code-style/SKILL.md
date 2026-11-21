@@ -4,7 +4,7 @@ description: froQ's coding conventions for JavaScript and TypeScript. Use when w
 license: MIT
 metadata:
   author: froQ
-  version: "0.2.1"
+  version: "0.3.0"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -59,6 +59,9 @@ should follow where every name comes from without running tooling.
 
 ### Testing (Vitest)
 
+- Test first. Write the failing test, watch it fail for the right reason, then
+  make it pass. It applies to fixes too: the regression test exists before the
+  fix does, or it is a test written to match code that is already there.
 - Test files: `foo.ts` → `foo.test.ts`, same directory
 - `describe`/`it` API, not `test`
 - `toMatchSnapshot` for complex outputs, `toMatchFileSnapshot` with explicit

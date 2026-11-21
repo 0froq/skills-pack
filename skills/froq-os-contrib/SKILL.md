@@ -4,7 +4,7 @@ description: Execute one commissioned OSS contribution. Explore and fix a specif
 license: MIT
 metadata:
   author: froQ
-  version: "0.5.0"
+  version: "0.6.0"
   source: Migrated from Grok BOT fleet (Patt persona + rules), rescoped to commissioned tasks. https://github.com/0froq/skills-pack
 ---
 
@@ -48,6 +48,11 @@ assist at most. Leave the PR to them.
 
 Sync the fork before branching. Work with atomic commits. Do not force a
 squash to a single commit.
+
+Test first. Reproduce the bug as a failing test, then fix it, so the regression
+test exists before the fix does. For a feature, the test pins the behavior
+before the code provides it. froQ works this way and the PR body says so, so a
+branch whose tests were written after the code is visible as such.
 
 Every commit's subject and body describe only that commit. Never put issue
 links, `Fixes #…`, `fix #…`, or a pasted PR template in a commit message, at
