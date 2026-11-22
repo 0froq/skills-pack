@@ -4,7 +4,7 @@ description: "froQ's environment rules: toolchain (mo, mise, cf), directory conv
 license: MIT
 metadata:
   author: froQ
-  version: "0.3.0"
+  version: "0.4.0"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -71,14 +71,22 @@ switching in a shared checkout is what breaks it.
 
 The display title is editable. The branch is editable. The directory is not.
 
+- **A workspace froQ asks you to open**: name both at creation, through the CLI,
+  never the GUI. `--new-branch fix-1234 --worktree-slug 1234`, base
+  `upstream/main`. A session whose work will land on several issues or several
+  PRs gets one workspace per issue, each named for its issue. Not one workspace
+  holding the whole session.
+- **A workspace created in the GUI**: the branch arrives as a slug (`flaky-pig`)
+  and the directory is already frozen. Rename the branch once, when exploration
+  turns into implementation, before the first commit:
+  `git branch -m fix/parse-nested-errors`. The directory keeps the old slug. That
+  mismatch is expected, not something to repair.
 - `paseo workspace rename <id> "issue #885 (PR #889)"` changes the title, and
   `--reset` clears it. This is the field that carries context.
-- The worktree directory is fixed at creation by `--worktree-slug`. No move RPC
-  exists, and `git worktree move` leaves the workspace pointing at a path that no
-  longer resolves.
-- So do not rename a branch to chase a nicer name. Branch, directory and title
-  would all disagree, and the directory is the one that cannot follow. The slug
-  is an ID. Meaning goes in the title.
+- **The directory cannot be renamed.** No move RPC exists, and `git worktree move`
+  leaves the workspace pointing at a path that no longer resolves. A workspace
+  froQ opened by hand that got a meaningless slug keeps it, and that is the end of
+  it. Known defect, no workaround to build.
 
 ### By hand
 

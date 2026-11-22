@@ -4,7 +4,7 @@ description: Execute one commissioned OSS contribution. Explore and fix a specif
 license: MIT
 metadata:
   author: froQ
-  version: "0.7.0"
+  version: "0.7.1"
   source: Migrated from Grok BOT fleet (Patt persona + rules), rescoped to commissioned tasks. https://github.com/0froq/skills-pack
 ---
 
@@ -48,8 +48,15 @@ assist at most. Leave the PR to them.
 
 Sync the fork, then branch into a worktree, one per issue. The main checkout
 stays on the default branch and stays clean, so several issues in the same repo
-proceed at once. Location and cleanup live in `froq-workbench`. Work with atomic
-commits. Do not force a squash to a single commit.
+proceed at once. Work with atomic commits. Do not force a squash to a single
+commit.
+
+A workspace froQ opened in Paseo hands you a slug branch (`flaky-pig`). Rename it
+once, when exploration turns into implementation and before the first commit, so
+the PR head reads like the work: `git branch -m fix/parse-nested-errors`. The
+worktree directory keeps the slug, which is fine. When you open the workspace
+yourself, name both up front through the CLI. Both rules, plus the directory
+limits, live in `froq-workbench`.
 
 Test first. Reproduce the bug as a failing test, then fix it, so the regression
 test exists before the fix does. For a feature, the test pins the behavior
