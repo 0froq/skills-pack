@@ -4,7 +4,7 @@ description: "froQ's environment rules: toolchain (mo, mise, cf), directory conv
 license: MIT
 metadata:
   author: froQ
-  version: "0.2.0"
+  version: "0.3.0"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -23,7 +23,7 @@ or "how a repo is created" (`froq-create-repo` / `froq-stack`).
 | Cloudflare deploy | `cf` (may migrate to `void` later) | wrangler |
 | Repo state before touching | `~/code/.sync/INDEX`, read one line | read a full snapshot |
 | Package manager | pnpm (default for all repos) | npm / yarn |
-| Branch work | `git worktree` under `~/code/<owner>/.worktrees/` | switching branches in the main clone |
+| Branch work | Paseo workspace with `New worktree`, or `git worktree` by hand | switching branches in the main clone |
 
 ## Directories and machines
 
@@ -38,10 +38,49 @@ or "how a repo is created" (`froq-create-repo` / `froq-stack`).
 
 ## Worktrees
 
-Work happens in worktrees, one per branch. The clone at
+Work happens in worktrees, one per branch, created through Paseo. The clone at
 `~/code/<owner>/<repo>` stays on the default branch and stays clean. Several
 issues or PRs in one repo at the same time is the normal case, and branch
 switching in a shared checkout is what breaks it.
+
+### Creating one in Paseo
+
+- **GUI**: Isolation `New worktree`, then the field labelled `Branch`. That
+  field is the base ref, not a branch to check out, and picking a branch there is
+  the branch-off: a new branch starts from whatever is picked. A pull request in
+  the same picker (`Start from`, which also searches PRs) is the checkout path.
+  There is no separate "branch off" control, because that is all a branch choice
+  can mean here.
+- **Base**: `upstream/main` for an upstream contribution, `origin/main` for
+  froQ's own repo. Fetch in the main checkout first, the picker reads local refs,
+  and a stale `main` starts the branch from a stale commit.
+- **The GUI does not ask for a branch name.** Paseo derives one from the title
+  and it reads like a slug (`flaky-pig`). When the name matters, create through
+  the CLI instead, which sets the branch and the directory together:
+
+  ```bash
+  paseo workspace create --isolation worktree --mode branch-off \
+    --new-branch fix-1234 --worktree-slug 1234 \
+    --base upstream/main --title "issue #1234"
+  ```
+
+- **Other modes**: `--mode checkout-pr --pr-number N` to review someone's PR,
+  `--mode checkout-branch --branch <name>` to take over an existing branch.
+
+### Names
+
+The display title is editable. The branch is editable. The directory is not.
+
+- `paseo workspace rename <id> "issue #885 (PR #889)"` changes the title, and
+  `--reset` clears it. This is the field that carries context.
+- The worktree directory is fixed at creation by `--worktree-slug`. No move RPC
+  exists, and `git worktree move` leaves the workspace pointing at a path that no
+  longer resolves.
+- So do not rename a branch to chase a nicer name. Branch, directory and title
+  would all disagree, and the directory is the one that cannot follow. The slug
+  is an ID. Meaning goes in the title.
+
+### By hand
 
 - **Location**: `~/code/<owner>/.worktrees/<repo>@<branch>`. Hidden dir beside
   the repos, so `mo list` and `mo clone` ignore it. Never
@@ -51,17 +90,20 @@ switching in a shared checkout is what breaks it.
   `git worktree add -b <branch> ~/code/<owner>/.worktrees/<repo>@<branch> upstream/main`.
   Objects and refs are shared, so one `git fetch` in the main checkout serves
   every worktree.
+- **Cleanup** after merge: `git worktree remove <path>`, then `git branch -d`.
+  Never `rm -rf` a worktree directory, that leaves stale metadata behind. Never
+  remove one with unpushed commits.
+
+### Both ways
+
 - **One branch, one writer.** Two agents share a worktree only if one of them
   is reading.
 - **The main checkout does** fetch, `worktree add/remove`, and reading. No edits,
   no branch checkout, no stash. It has to stay clean, untracked files included,
   or `pi-subagents` refuses `worktree: true`.
 - **`mo cd` inside a worktree** resolves to `~/code`, so cd by path there.
-- **Paseo-made worktrees** live under `~/.paseo/worktrees` and Paseo archives
+- **Paseo-made worktrees** live under `~/.paseo/worktrees`, and Paseo archives
   them. Leave those where Paseo puts them.
-- **Cleanup** after merge: `git worktree remove <path>`, then `git branch -d`.
-  Never `rm -rf` a worktree directory, that leaves stale metadata behind. Never
-  remove one with unpushed commits.
 - **Cost**: `node_modules` is per worktree. The pnpm store is shared, so the
   install is quick but not free, and `.env` / `.dev.vars` / local config get
   copied into each one. That is the price of parallel branches.
