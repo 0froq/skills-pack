@@ -4,7 +4,7 @@ description: Draft a PR title and description for a GitHub repo, mainly upstream
 license: MIT
 metadata:
   author: froQ
-  version: "0.8.1"
+  version: "0.8.2"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -258,7 +258,9 @@ one line he cannot reconstruct from the diff, in a form the repo has to accept.
 - Polish through `external-copy-polish` before handoff.
 - Deliver the title on its own line, then the body in a fenced code block, then
   a compare link, with the PR or issue Markdown link at the top of the message.
-  The link form lives in `froq-os-contrib`, under "Compare link".
+  The body lives in the message, not in a file on disk: froQ copies it straight
+  from the chat, and a path in `/tmp` adds a step nobody asked for. The link
+  form lives in `froq-os-contrib`, under "Compare link".
 - Author stays `0froq <sayhola@froq.me>`. No agent attribution beyond the opt-in
   claim above.
 

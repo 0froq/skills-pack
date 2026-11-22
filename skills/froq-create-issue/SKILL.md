@@ -4,7 +4,7 @@ description: Draft a title and body for a new GitHub issue, mainly upstream. Cov
 license: MIT
 metadata:
   author: froQ
-  version: "0.2.2"
+  version: "0.2.3"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -45,7 +45,8 @@ Draft new issues. froQ submits by hand. The agent produces the draft only.
   or a link to a branch on the user's fork) beats a long description.
 - Polish through `external-copy-polish` before handing over.
 - Deliver as a fenced code block for the body, with the title on its own
-  line and the upstream new-issue link attached.
+  line and the upstream new-issue link attached. In the message, not a file on
+  disk.
 - No `Fixes`, no self-promotion, no AI attribution in the issue.
 
 ## Boundaries
