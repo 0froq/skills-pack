@@ -37,7 +37,7 @@ pnpx skills add 0froq/skills-pack --skill=froq-stack
 | [external-copy-polish](skills/external-copy-polish) | 对外文案去 AI 味：标点、口吻、checklist |
 | [simplify](skills/simplify) | 把当前 diff 消融到最小正确版本 |
 | [froq-review](skills/froq-review) | 审别人的 PR：意图 / 规范两轴，证据先行 |
-| [froq-explain](skills/froq-explain) | 向 froQ 解释：行为优先，深度跟问题走 |
+| [froq-explain](skills/froq-explain) | 向 froQ 解释代码/架构/PR/issue：一档深度阶梯、依据取自记录、代码位置给链接 |
 
 ## 加一份
 

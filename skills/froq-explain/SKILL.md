@@ -1,69 +1,129 @@
 ---
 name: froq-explain
-description: "Explain anything to froQ: an issue, a PR, a bug, an error, an implementation, a design trade-off. Behaviour first, depth follows the question, no labelled scaffolding. Use when froQ asks what something means, why a symptom exists, or how something was fixed."
+description: "Explain code, architecture, a PR, an issue or a bug to froQ: one depth setting, rationale taken from the record, code references as clickable links, carriers off by default. Use when he asks what something means, why a change was made, or how something works."
 license: MIT
 metadata:
   author: froQ
-  version: "0.1.1"
-  source: Hand-written from froQ's reading preferences, fitted on voidzero-dev/void#862 and #864. https://github.com/0froq/skills-pack
+  version: "0.2.0"
+  source: "Hand-written from froQ's reading preferences. Fitted on voidzero-dev/void#889, #897 and #904, after reading cursor/plugins pstack why/how/teach. https://github.com/0froq/skills-pack"
 ---
 
 # froq-explain
 
-How to make something land for froQ. Governs the shape and depth of an
-explanation, not outward copy (`external-copy-polish`) and not PR or issue
-bodies (`froq-create-pr` / `froq-create-issue`).
+How to make something land for froQ. Governs shape, depth and sourcing of an
+explanation. Not outward copy (`external-copy-polish`), not PR or issue bodies
+(`froq-create-pr` / `froq-create-issue`).
 
-Output language follows froQ's. He writes Chinese, so the explanation is
-Chinese with technical terms left in English.
+Output language follows froQ's. He writes Chinese, so the explanation is Chinese
+with technical terms left in English.
 
-## The unit is behaviour, not code position
+## The reader
 
-Organise around what behaviour, under what condition, became what. Not around
-files, functions, or a call chain. The reader is a user of the tool, not a
-maintainer of that code.
+He writes and reviews the code. He does not remember this repo's modules, its
+history, or its internal names.
 
-File names, function names, and API names appear only when the question is
-"where do I change it". Default to none.
+So: never explain what a promise, a header, a build step or a cache is. Always
+explain why this codebase's promise never settles, why this header is missing,
+why this step ran twice. General engineering is known. This repo is unknown. The
+gap is always at the specific decision, never at the concept.
 
-## Three depths, chosen by the question
+Not ELI5. Those texts assume a reader short of background, and pay for it by
+removing the mechanism. His default reader has the background and lacks the
+context.
 
-| The question | Where to land |
-| --- | --- |
-| Why does this symptom exist? What happened in this issue? | Behaviour only. Name what the decision was based on, not the API |
-| How was it fixed? | Behaviour plus the mechanism name |
-| Where do I change it? | File and function, naming the line that was replaced |
+Skip what the conversation shows he already knows. Put the depth where the
+question is. Read both from what he wrote, never quiz him.
 
-The same fact at all three depths:
+## Depth: one axis, three settings
 
-1. The decision moved from "what does the SQL text look like" to "does the
-   database say this statement returns rows".
-2. The decision moved from matching the text prefix to better-sqlite3's
-   `statement.reader`.
-3. In `runExecute()` in `db.ts`, the `/^SELECT/` branch is replaced by
-   `prepareSingleStatement()`.
+Vocabulary, causal reach and use move together. There is no separate dial for
+terms, and no named levels beyond these three.
 
-## Two forms, used in parallel
+| Setting | Vocabulary | Causal reach | Left able to |
+| --- | --- | --- | --- |
+| Shallow | The leading term becomes the action it performs. No identifiers | Condition to result | Stop being confused about what happened |
+| Default | Correct technical nouns, no function or field names | Which state is stuck, and who is waiting on it | Build the right model in his head |
+| Deep | Function names, field names, the write order, the cleanup that never ran | Line level, checkable | Verify against the code, then change it |
 
-**Behaviour narrative.** What the behaviour is now, why it is wrong, which step
-in the middle decided it, what it became, what the behaviour is now. Carried by
-sentences. No headings or bold labels reading "before", "after", "why this is
-wrong".
+Default is the middle one. Every question starts there. The kind of question does
+not select a setting, and neither does how technical it sounds. Shallow exists for
+other readers and stays unused until he asks for it.
 
-**Regression narrative.** A behaviour that already shipped broken: how it
-happened, what it cost, what changed, and the defect is gone. This is not
-"describing the tests". It describes an existing error and its resolution.
+**One notch down** removes one causal layer, and translates the first term the
+reader has to decode into the action it performs. Nothing else moves.
 
-When there is a regression, give both. The behaviour narrative says why the
-current shape is right. The regression narrative says what used to be wrong.
-With only one, the reader has to reconstruct the other.
+**One notch up** names the symbols and adds the mechanism that made the failure
+invisible: what was supposed to clear the state, and why it never ran.
+
+Stop at what he can hold at once: three moving parts, not more. Past that, split
+into a second explanation instead of going deeper. The deep setting is the
+exception, because its purpose is verification, not understanding.
+
+## Steering
+
+He steers with one phrase, per axis. Treat each as a single move.
+
+- `浅一档` / `深一档`: one notch on depth.
+- `举个例子`: a carrier, see below.
+- `打个比方`: analogy.
+- `给依据`: the record, or a real run. There is no separate evidence dial; a
+  warrant is either a step in the causal chain or a real output.
+
+## Rationale comes from the record
+
+When the question is why, answer from what the authors wrote: commit messages,
+PR bodies, review threads, linked issues. Quote their words. Read the code to
+place it, not to reconstruct the argument.
+
+- **Keep the hedges.** A "may never settle" stays a may. The hedge is a finding,
+  and smoothing it is the one edit that turns an honest source into a false one.
+- **Mark your own inferences as inferences.** What you inferred from the code is
+  not what the author said.
+- **Say what the record does not answer.** The part nobody wrote down is worth a
+  sentence. It is where he will ask next.
+- **A PR body written months ago is a source.** Its author is froQ. When the
+  record and your reconstruction disagree, the record wins.
+
+## Code references
+
+When a sentence depends on a specific place, link it.
+
+- Path relative to the repo root, line included, Chinese name in front:
+
+  ```markdown
+  清单加载器（[assets.ts:55](packages/void/src/runtime/routing/assets.ts#L55)）
+  ```
+
+  The link text is the path, so the location is readable without clicking.
+- **Read the line before quoting the number.** Line numbers rot fastest. No line
+  beats a wrong line.
+- One link per sentence, only where the sentence leans on it.
+- Links do not sit on the depth axis. Going shallower narrows them to the one
+  place that decides the outcome. Never drop them entirely.
+
+## Carriers, off by default
+
+All three are switches, not settings. Off unless he asks or the case cannot land
+without one.
+
+**Real output.** Pasted from a run, never retyped or tidied. Two outputs
+differing by one line beat a paragraph about them.
+
+**Counterexample.** The wrong fix that looks right, plus the criterion that
+rules it out. Use it when two options are easy to confuse.
+
+**Analogy.** Only on request. An analogy must be followed by what it cannot
+carry, in its own sentence. Without that, it imports an understanding nobody
+checked: an analogy's subjects tend to be reassigned or to fail loudly, while
+the real mechanism hangs in silence. An analogy that cannot say where it stops
+is a lie with good manners.
 
 ## Why something is wrong: three grounds
 
 Pick what the case actually is. They stack, and no template needs all three.
 
-- **User expectation.** The command or feature exists to do X. It does not, so
-  it is broken.
+- **User expectation.** The command or feature exists to do X. It does not, so it
+  is broken.
 - **Consistency.** The same tool or API behaves one way on another path and
   differently here, so the user cannot tell which side to trust.
 - **Internal contradiction.** What is reported and what happened disagree. It
@@ -72,50 +132,55 @@ Pick what the case actually is. They stack, and no template needs all three.
 The ground comes from the problem. Picking the wrong one replaces the real
 reason with a sentence that is true and empty.
 
-## Forms that do not work for froQ
+## Invariants
 
-Measured. Do not use them.
+Whatever the setting, these hold. They are not dials.
 
-- **One-liner.** Simplifying for its own sake. The detail is gone and the
-  reader has to come back and ask.
-- **Call-chain tour.** Walking from the entry point downward. Useful only to
-  someone who already knows that codebase, and usually they do not.
-- **Analogy.** A life-sized analogy cannot carry a mechanism, and it imports
-  wrong understanding that was never there.
-- **Code first.** Pasting the diff before explaining means the reader must
-  understand the code first. The causality is backwards.
-- **Maintainer view.** Only saying what future editors should watch out for.
-  Answers a question nobody asked.
+1. **Compression deletes steps, never causality.** Every setting keeps two
+   sentences: what behaviour became what, and why the previous one was wrong.
+   Before deleting a sentence, ask whether the reader can still say both. If not,
+   it stays.
+2. **Logic is not a setting.** Shallower does not mean looser. The chain stays
+   valid at every depth.
+3. **Confidence survives compression.** A hedge, an unconfirmed cause, a "we did
+   not reproduce this" stays in, at every depth.
 
-## Terms
+## Forms that do not work
 
-Keep technical terms in English as written. Gloss a non-obvious one in a few
-words the first time it appears, once. Do not smooth `RangeError` into "some
-kind of error", because the reader then cannot match it to the code.
+Measured on him. Do not use them.
 
-## When comparing versions, paste real output
-
-For a behaviour change, take both sides from a real run. Do not retype and do
-not tidy. Two outputs differing by one line carry more than a paragraph about
-them.
+- **One-liner.** The detail is gone and he has to come back and ask.
+- **Call-chain tour.** Useful only to someone who already knows the codebase.
+- **Code first.** Pasting the diff before explaining forces him to understand the
+  code first. The causality is backwards.
+- **Maintainer view as the whole answer.** What future editors should watch out
+  for answers a question nobody asked.
+- **Framing labels.** "At its core", "the key insight", "TL;DR", "here is the
+  tricky part", "the one thing to remember". Say it instead of announcing it.
+- **Quizzes and pacing theatre.** Do not ask him to say it back, do not announce
+  a pause, do not flag which part is hard.
 
 ## How you know it worked
 
-The reader can restate two things unaided: what behaviour became what, and why
-the previous one was wrong.
+He can restate two things unaided: what behaviour became what, and why the
+previous one was wrong.
 
-If they cannot, the explanation failed. That is not the reader's problem.
+If he cannot, the explanation failed. That is not the reader's problem. This is
+your test, never a question you put to him.
 
 ## Boundaries
 
-- Not outward copy, PR bodies, issue bodies, or review comments. Each has its
-  own skill.
-- Never invent behaviour. Something not run is not "ran". Something not
-  verified is not "verified".
+- Not outward copy, PR bodies, issue bodies, or review comments. Each has its own
+  skill.
+- Never invent behaviour. Something not run is not "ran". Something not verified
+  is not "verified".
 - No fixed scaffolding in the explanation itself. Headings are allowed, but
-  "before", "after", and "reason" are not fill-in slots.
+  "before", "after" and "reason" are not fill-in slots.
 - No listing for completeness. Detail that does not serve the conclusion stays
   out.
+- No metaphor without its boundary sentence.
+- No line number that was not read, and no link that the sentence does not need.
+- No explaining a general concept. The gap is never there.
 
 ## Hand-offs
 
