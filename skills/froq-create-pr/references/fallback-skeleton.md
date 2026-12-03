@@ -40,30 +40,31 @@ file or at the repo's own skeleton.
    issue card. Auto-close with `Fixes #N`, `Closes #N`, or `Resolves #N`. Use
    `Related to #N` or `Refs #N` for issues the PR should not close. Omit the
    lines when there is truly no issue.
-2. **What changed and why**, under `### Description`.
+2. **What became possible, then why this approach**, under `### Description`.
 3. **What shows it works**, under `### Test`.
 
-`### Test` opens with a short summary of the tests this PR adds, grouped by
-behavior, and for a fix the one that fails on the base branch. Then paste the
-real output. It carries evidence, not counts, and not a list of the repo's own
-checks passing. "Loaded tests pass" and "`vp check` passes" are not content.
-The full rules are in the skill body, under `Tests`.
+`### Test` opens with one sentence naming the tests this PR adds, and for a fix
+the one that fails on the base branch. Then paste the real output. It carries
+evidence, not counts, and not a list of the repo's own checks passing. "Loaded
+tests pass" and "`vp check` passes" are not content. The full rules are in the
+skill body, under `Tests`.
 
 ## Default skeleton
 
 The first line is the issue keyword, with no Linked-issue heading. Then open
-headings for Description and Test.
+headings for Description and Test. Twenty-five lines total, code blocks
+excluded.
 
 ```markdown
 Fixes #N
 
 ### Description
 
-<!-- what + why -->
+<!-- was impossible: X. Now: Y. Then why this approach, three sentences max -->
 
 ### Test
 
-<!-- tests added, then real output / both sides / measurements -->
+<!-- one sentence on the tests, then the real output -->
 ```
 
 Use `Related to #N` or `Refs #N` instead of `Fixes #N` when the PR should not

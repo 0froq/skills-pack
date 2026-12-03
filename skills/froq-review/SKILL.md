@@ -1,23 +1,25 @@
 ---
 name: froq-review
-description: "Review someone else's pull request. Covers reading intent before code, judging implementation against the repo's own standards, verifying each finding before reporting it, and delivering a draft froQ can post himself. Use when froQ asks to review a PR, look over someone's changes, or judge whether a contribution should merge."
+description: "Review a pull request, someone else's or the one you just wrote. Covers reading intent before code, judging implementation against the repo's own standards, verifying each finding before reporting it, and either drafting a review froQ can post or gating your own change before its PR. Use when froQ asks to review a PR, or before drafting a PR for a change you finished yourself."
 license: MIT
 metadata:
   author: froQ
-  version: "0.1.0"
+  version: "0.2.0"
   source: Hand-written from mattpocock/code-review, warpdotdev/review-pr, and addyosmani/code-review-and-quality methodology. https://github.com/0froq/skills-pack
 ---
 
 # froq-review
 
-Reviewing a PR someone else wrote. The product is a draft review froQ posts
-himself. The value is fewer, verified findings, not more comments.
+Reviewing a pull request. Two products: a draft review froQ posts himself when
+the PR is someone else's, and a gate on your own change before its PR exists.
+The value in both is fewer, verified findings, not more comments.
 
 ## Scope
 
-Someone else's PR, on a repo froQ maintains or contributes to. Not your own
-diff (`simplify` covers slimming your own change), and not the contribution
-process around it (`froq-os-contrib`).
+A PR on a repo froQ maintains or contributes to, or the diff you just wrote
+before it becomes one. Not the contribution process around it
+(`froq-os-contrib`). Slimming a change down to its smallest correct form is
+`simplify`, which runs after this gate, not instead of it.
 
 ## Read order
 
@@ -92,9 +94,40 @@ A dependency added or bumped is a change like any other.
 - Read the changelog for a major bump, and do not trust the patch level.
 - If coverage around the dependency's behavior is thin, that gap is the finding.
 
+## Your own diff
+
+Every PR gets this pass before any claim or PR text is written, however small.
+The rules above still apply. Four things change.
+
+**The acceptance list is the issue, not your implementation.** Read the issue as
+if a stranger wrote it, write down what it says must become true, then check each
+item against the diff. Testing your change against your own intent is how a
+self-review passes everything.
+
+**Read the diff cold.** `git diff upstream/main...HEAD`, whole, in one pass,
+before opening any file you remember editing. Memory fills in what you meant to
+write. The diff does not.
+
+**Every claim you plan to make gets checked against code.** If the PR body or the
+claim comment will say a behaviour changed, find the line and the test that make
+it true. A claim written before it is verified is the one thing that reaches the
+PR unexamined.
+
+**Scope creep is the finding you are most likely to miss,** because it came from
+your own judgement. Anything in the diff the issue does not ask for is either
+part of the same root cause, or it comes out.
+
+The product is not a review to post. It is a finding list with severities, each
+entry ending as fixed or rejected with a reason. Zero findings is a normal answer
+for a small careful change, and inventing one to look thorough is the same
+failure as a padded PR body.
+
+A blocking finding is fixed, then the gate runs again. There is no path where a
+known defect ships with a sentence describing it.
+
 ## Output
 
-Deliver a draft, in this shape:
+When the PR is someone else's, deliver a draft in this shape:
 
 1. A short summary: what the PR does, then the findings ordered by severity, then
    one line naming the single most important thing.
@@ -115,10 +148,12 @@ for that separately. Quantify when you can: "this adds one query per item" beats
 - No review of code the diff does not touch, beyond a note in the summary.
 - No findings you could not point at a line for.
 - No invented severity: if nothing blocks merge, say nothing blocks merge.
+- No known defect handed off unfixed. A blocking finding is fixed and the gate
+  re-runs, or the work is not done.
 
 ## Hand-offs
 
-- Slimming froQ's own diff: `simplify`
+- Slimming the diff after the gate: `simplify`
 - Upstream contribution flow, claim comments, push gates: `froq-os-contrib`
 - PR body drafting for froQ's own PRs: `froq-create-pr`
 - Posting tone and mechanics: `external-copy-polish`

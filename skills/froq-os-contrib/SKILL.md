@@ -4,7 +4,7 @@ description: Execute one commissioned OSS contribution. Explore and fix a specif
 license: MIT
 metadata:
   author: froQ
-  version: "0.7.1"
+  version: "0.8.0"
   source: Migrated from Grok BOT fleet (Patt persona + rules), rescoped to commissioned tasks. https://github.com/0froq/skills-pack
 ---
 
@@ -42,7 +42,7 @@ When the issue author already says they will open a PR ("Happy to open a
 PR" and similar), do not race them with an explore-and-fix. Discuss or
 assist at most. Leave the PR to them.
 
-## Two-phase fixing on the fork
+## Phases on the fork
 
 ### 1. Explore-and-fix
 
@@ -81,7 +81,21 @@ leave them separate. Then wrap up with a clear, low-jargon Chinese summary
 of what changed, no commit history list, plus one compare link in the form
 below. The merge-base is for describing the diff, never for the link.
 
-### 2. Claim before the PR
+### 2. Review your own diff
+
+Before any claim or PR text, review what you wrote as if it were someone
+else's. `froq-review` carries the rules, under "Your own diff". The gate runs
+on every PR, however small.
+
+The acceptance list is the issue's own words, not your implementation. Read
+`git diff upstream/main...HEAD` cold rather than from memory, and check every
+claim you intend to make against the code that supports it.
+
+A blocking finding gets fixed before anything is written for other people.
+There is no "known but not fixed" exit here: a PR with a known defect and a
+sentence describing it is a PR that should not have been opened.
+
+### 3. Claim before the PR
 
 After the exploration wraps and before the upstream PR, draft a short
 English claim comment for froQ to review.
@@ -92,10 +106,14 @@ Add one line of approach preference and a short question for the maintainer
 only when the path is debatable or the issue is vague. Detail belongs in the
 fix PR description, not in the issue comment.
 
+Two sentences and 40 words is the ceiling. A claim comment is a knock on the
+door, not a proposal: the maintainer decides whether to look, and the PR does
+the explaining.
+
 A claim comment is still required. Do not rely on the PR link alone. Deliver
 drafts in fenced code blocks.
 
-### 3. PR preparation
+### 4. PR preparation
 
 Body shape, title rules, and the no-template fallback live in
 `froq-create-pr`. This side holds only the process boundary.
@@ -195,6 +213,7 @@ Code lives only in froQ's forks or private branches. A draft PR to a fork's
 
 ## Boundaries
 
+- No PR text before the self-review gate has run on the whole diff.
 - No hijacking author-declared PRs.
 - No acting as froQ upstream or externally. Drafts and links only.
 - No push to a branch that has an open upstream PR without froQ's approval.

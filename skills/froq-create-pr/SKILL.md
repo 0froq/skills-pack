@@ -4,7 +4,7 @@ description: Draft a PR title and description for a GitHub repo, mainly upstream
 license: MIT
 metadata:
   author: froQ
-  version: "0.8.2"
+  version: "0.9.0"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -53,7 +53,7 @@ Same repo, same structure on every PR. No per-run improvisation.
 ## What the reviewer has to decide
 
 The body is sized by the decision, not by the diff. A 400-line rename needs
-five lines. A ten-line proposal may need a page.
+five lines.
 
 | The reviewer must | Type | Body carries |
 | --- | --- | --- |
@@ -67,17 +67,37 @@ discuss. Present the part that blocks merge first.
 Whatever the template calls its sections, the content follows this table. A
 section headed `Test` carries evidence, never counts.
 
+## Budget
+
+The body is read by a person who will look at the diff anyway. Its job is the
+things the diff cannot say: what this changes for a user, and why this way. It
+is not a second copy of the change.
+
+| Part | Limit |
+| --- | --- |
+| Total, excluding code blocks | 25 lines |
+| Summary | One paragraph, three sentences. A second paragraph only when the change crosses packages or changes several behaviours |
+| Options table | Four rows, and only when the reviewer has to choose |
+| Test | One sentence, then the evidence block |
+| Still open | Two entries, one line each |
+
+Something that does not fit is not a licence to go over. Cut in this order:
+mechanism narration, the detail inside Test, the Still open entries, and only
+then the Options rows. What survives is the behaviour change and why this
+approach.
+
 ## Sections worth writing
 
-**Summary.** The problem or the capability first, then what changed and why
-this approach. One paragraph for a small change, two for a larger one. This is
-the only section every PR needs.
+**Summary.** The behaviour change first: what was impossible before, what is
+possible now. Then one paragraph on why this approach. No restatement of the
+issue, no list of files, no walkthrough of the commits. Mechanism belongs in the
+diff.
 
 **Evidence.** Required for verify, optional otherwise. The ladder and the
 honesty rules are below. Name it whatever the template names it (`Test`,
 `Testing`, `Verification`), and `### Evidence` when the template has no slot.
-One heading, never two. When the PR adds or changes tests, this section opens
-with the test list from `Tests` below.
+One heading, never two. It opens with one sentence of tests from `Tests` below,
+when the PR adds or changes any.
 
 **Options.** Required for discuss. A table of what was considered, the cost of
 each, and which one this PR takes. Include the option of doing nothing. The
@@ -88,7 +108,7 @@ separate paragraph asking for feedback.
 Name the part that stays open, in the issue's own words, and the reason it
 stays open. Everything named here is already in the reader's hands: an item in
 the issue, a step the maintainer described. Never introduce a defect, a gap, or
-an idea the reader has no context for.
+an idea the reader has no context for. Two entries at most.
 
 **Boundaries and risks.** Add for accept when there are real failure modes, a
 migration, or an external effect. One line per row, not an essay.
@@ -195,19 +215,11 @@ What keeps it honest:
 
 ### Tests
 
-Summarize the coverage the PR adds. One or two sentences per group of related
-cases. The reviewer wants to know which behaviors are now pinned down, and a
-row of test names does not give them that at a glance. A per-test inventory
-reads as padding.
+One sentence. What the added cases cover, grouped, plus the regression case by
+name when this is a fix. That name is the argument that the bug stays fixed, so
+it earns its place; an inventory of test names does not.
 
-Group by behavior, not by file. `Parser: nested interpolation, multi-line
-heredoc, and CRLF input` beats four lines for four `it` blocks.
-
-For a fix, name the regression test: the case that fails on the base branch and
-passes here. That one is worth its name, because it is the argument that the bug
-stays fixed.
-
-A behavior in the diff with no test gets one before the PR, or one line saying
+A behaviour in the diff with no test gets one before the PR, or one line saying
 why it cannot have one. froQ works test first, so a fix without a regression
 test reads as unfinished rather than as a careful small change.
 
@@ -250,6 +262,8 @@ one line he cannot reconstruct from the diff, in a form the repo has to accept.
   a related problem turns up while fixing, there are three moves: fix it and
   say so in the same clause, ask froQ about it in the conversation, or leave it
   and say nothing. It never becomes a sentence in the body.
+- **Stay inside the budget above.** A body that runs long reads as generated,
+  and it buries the two things the reviewer needs.
 - `Fixes #N` / `Closes #N` goes only in the PR body, short `#N` form. One per
   line for several issues, so GitHub renders each as an issue card. Use
   `Related to #N` / `Refs #N` for issues the PR should not close.
@@ -283,7 +297,7 @@ one line he cannot reconstruct from the diff, in a form the repo has to accept.
   they belong.
 - No attribution beyond the claim block. The description sentence is on by
   default. The implementation sentence is not.
-- Workflow layer (pick work, claim, two-phase fixing, permission edges) is
+- Workflow layer (pick work, self-review, claim, permission edges) is
   `froq-os-contrib`, not here.
 
 ## Hand-offs

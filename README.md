@@ -36,7 +36,7 @@ pnpx skills add 0froq/skills-pack --skill=froq-stack
 | [whittle](skills/whittle) | 把开放设计问题收敛为 DAG 并清零 |
 | [external-copy-polish](skills/external-copy-polish) | 对外文案去 AI 味：标点、口吻、checklist |
 | [simplify](skills/simplify) | 把当前 diff 消融到最小正确版本 |
-| [froq-review](skills/froq-review) | 审别人的 PR：意图 / 规范两轴，证据先行 |
+| [froq-review](skills/froq-review) | 审 PR：别人的给稿子，自己的当 PR 前的闸 |
 | [froq-explain](skills/froq-explain) | 向 froQ 解释代码/架构/PR/issue：一档深度阶梯、依据取自记录、代码位置给链接 |
 
 ## 加一份
