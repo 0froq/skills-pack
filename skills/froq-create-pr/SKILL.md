@@ -4,7 +4,7 @@ description: Draft a PR title and description for a GitHub repo, mainly upstream
 license: MIT
 metadata:
   author: froQ
-  version: "0.9.0"
+  version: "0.9.1"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -80,6 +80,7 @@ is not a second copy of the change.
 | Options table | Four rows, and only when the reviewer has to choose |
 | Test | One sentence, then the evidence block |
 | Still open | Two entries, one line each |
+| Open questions | Two at most, one line each, and only when the answer changes a follow-up rather than the merge |
 
 Something that does not fit is not a licence to go over. Cut in this order:
 mechanism narration, the detail inside Test, the Still open entries, and only
@@ -103,6 +104,13 @@ when the PR adds or changes any.
 each, and which one this PR takes. Include the option of doing nothing. The
 table is also the question: the reviewer answers by picking a row. Do not add a
 separate paragraph asking for feedback.
+
+**Open questions.** Rare, and never about whether this PR should merge. Work
+lands in a PR, design discussion lives in the issue: when the answer decides
+whether this diff belongs, settle it there first. What belongs here is a
+decision the reviewer can answer after reading the diff, where either answer
+leaves the PR mergeable. A narrower follow-up, a different default, a name. Two
+at most, one line each, phrased as the choice, with what follows from each answer.
 
 **Still open.** Only when the diff answers part of what the issue asks for.
 Name the part that stays open, in the issue's own words, and the reason it
@@ -288,6 +296,7 @@ one line he cannot reconstruct from the diff, in a form the repo has to accept.
 - No unrequested prefix in the title. The repo's own shape decides.
 - No line reporting that the repo's own checks pass. The green check marks
   belong to CI.
+- No PR whose merge hinges on an open question. Settle it first, in the issue.
 - No PR description pasted into URL params.
 - No test counts, coverage percentages, or file counts presented as evidence.
 - No upstream issue mentions in commits.
