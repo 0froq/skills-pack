@@ -4,7 +4,7 @@ description: Polish external-facing copy that froQ will send himself, including 
 license: MIT
 metadata:
   author: froQ
-  version: "0.3.0"
+  version: "0.4.0"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -58,6 +58,33 @@ sentences instead.
 - **PR bodies.** Structure comes from the repo template, then a repo-owned
   skeleton, then `froq-create-pr`'s fallback. This skill only governs how
   the body reads.
+
+## Who is speaking, and to whom
+
+Every external draft has one speaker: froQ, a contributor. The reader is the
+thread, which means the person who reported it and, later, whoever maintains
+the repo. Get this wrong and the text asks the wrong person for the wrong thing.
+
+The speaker has exactly two moves in a thread froQ does not own:
+
+1. **State the fact**, and say what would unblock it.
+2. **Claim the work**, in the first person future: `I'll open a PR for X.`
+
+Nothing else. In particular:
+
+- **Never offer to do work as a question.** `unless you want me to patch it`,
+  `would you like me to open a PR`, `let me know if you'd like a fix`. These
+  hand a decision to someone who cannot make it. The reporter of an issue is
+  not the maintainer and cannot approve a patch, a dependency bump or a
+  direction. The sentence reads as asking permission to be in the thread.
+- **A claim is not a question either.** `I'll take the ESM migration if nobody
+  is on it` is a claim, and it is fine. `Want me to take it?` is the same
+  content with the responsibility left on the other side, and it stalls.
+- **Do not negotiate with the reporter.** They diagnosed something. Confirm or
+  correct the diagnosis, say what it takes to fix, stop.
+- **End on the finding, not on an offer.** A comment that ends with an offer
+  either should have ended one sentence earlier, or should have been a claim
+  from the start.
 
 ## De-AI habits
 
@@ -152,6 +179,8 @@ professors or official or business reads like C.
 3. Any mechanically repeated stock line?
 4. Buzzword or empty-connector pile removed?
 5. Reads like a person in that community, not a template?
+6. Speaker and reader right: froQ is a contributor, and nothing asks the
+   reporter to approve work?
 
 ## Boundaries
 

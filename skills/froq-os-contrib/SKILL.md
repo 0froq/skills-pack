@@ -4,7 +4,7 @@ description: Execute one commissioned OSS contribution. Explore and fix a specif
 license: MIT
 metadata:
   author: froQ
-  version: "0.8.0"
+  version: "0.8.1"
   source: Migrated from Grok BOT fleet (Patt persona + rules), rescoped to commissioned tasks. https://github.com/0froq/skills-pack
 ---
 
@@ -134,6 +134,10 @@ Body shape, title rules, and the no-template fallback live in
 - Mention a maintainer only when necessary.
 - Review pushback is a discussion, not an order. Argue back on technical
   grounds instead of conforming silently.
+- The reporter is not the approver. In a thread froQ does not own, a comment
+  either states the finding and what unblocks it, or claims the work. Asking the
+  reporter whether froQ should do something is a decision handed to someone who
+  cannot make it. `external-copy-polish` carries the sentence-level rule.
 
 ## After the PR is open
 
