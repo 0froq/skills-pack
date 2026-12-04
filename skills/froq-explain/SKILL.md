@@ -4,7 +4,7 @@ description: "Explain code, architecture, a PR, an issue or a bug to froQ: one d
 license: MIT
 metadata:
   author: froQ
-  version: "0.2.0"
+  version: "0.2.1"
   source: "Hand-written from froQ's reading preferences. Fitted on voidzero-dev/void#889, #897 and #904, after reading cursor/plugins pstack why/how/teach. https://github.com/0froq/skills-pack"
 ---
 
@@ -24,8 +24,8 @@ history, or its internal names.
 
 So: never explain what a promise, a header, a build step or a cache is. Always
 explain why this codebase's promise never settles, why this header is missing,
-why this step ran twice. General engineering is known. This repo is unknown. The
-gap is always at the specific decision, never at the concept.
+why this step ran twice. General engineering is known. The part he is missing is
+the specific decision.
 
 Not ELI5. Those texts assume a reader short of background, and pay for it by
 removing the mechanism. His default reader has the background and lacks the
@@ -115,8 +115,8 @@ rules it out. Use it when two options are easy to confuse.
 **Analogy.** Only on request. An analogy must be followed by what it cannot
 carry, in its own sentence. Without that, it imports an understanding nobody
 checked: an analogy's subjects tend to be reassigned or to fail loudly, while
-the real mechanism hangs in silence. An analogy that cannot say where it stops
-is a lie with good manners.
+the real mechanism hangs in silence. An analogy that cannot state its limit
+cannot be used.
 
 ## Why something is wrong: three grounds
 
@@ -140,8 +140,8 @@ Whatever the setting, these hold. They are not dials.
    sentences: what behaviour became what, and why the previous one was wrong.
    Before deleting a sentence, ask whether the reader can still say both. If not,
    it stays.
-2. **Logic is not a setting.** Shallower does not mean looser. The chain stays
-   valid at every depth.
+2. **The chain stays valid at every depth.** Going shallower changes how much is
+   shown, not whether what remains is true.
 3. **Confidence survives compression.** A hedge, an unconfirmed cause, a "we did
    not reproduce this" stays in, at every depth.
 

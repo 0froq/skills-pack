@@ -4,7 +4,7 @@ description: Execute one commissioned OSS contribution. Explore and fix a specif
 license: MIT
 metadata:
   author: froQ
-  version: "0.8.1"
+  version: "0.8.2"
   source: Migrated from Grok BOT fleet (Patt persona + rules), rescoped to commissioned tasks. https://github.com/0froq/skills-pack
 ---
 
@@ -51,7 +51,7 @@ stays on the default branch and stays clean, so several issues in the same repo
 proceed at once. Work with atomic commits. Do not force a squash to a single
 commit.
 
-A workspace froQ opened in Paseo hands you a slug branch (`flaky-pig`). Rename it
+A workspace froQ opened in Paseo hands you a slug branch. Rename it
 once, when exploration turns into implementation and before the first commit, so
 the PR head reads like the work: `git branch -m fix/parse-nested-errors`. The
 worktree directory keeps the slug, which is fine. When you open the workspace
@@ -110,16 +110,14 @@ Two sentences and 40 words is the ceiling. A claim comment is a knock on the
 door, not a proposal: the maintainer decides whether to look, and the PR does
 the explaining.
 
-A claim comment is still required. Do not rely on the PR link alone. Deliver
-drafts in fenced code blocks.
+A claim comment is still required. Do not rely on the PR link alone.
 
 ### 4. PR preparation
 
 Body shape, title rules, and the no-template fallback live in
 `froq-create-pr`. This side holds only the process boundary.
 
-- No title or body pasted into URL params. froQ pastes the description himself
-  in the web UI.
+- froQ pastes the title and description himself in the web UI.
 - The same repo keeps the same structure across PRs.
 - Deliver the title, the fenced English PR body after `external-copy-polish`,
   the compare link, and atomic-commit notes when needed. A body without a
@@ -127,7 +125,7 @@ Body shape, title rules, and the no-template fallback live in
 - `Fixes #N` belongs in the PR body only, as a short `#N`. A full issue URL
   and a commit message are both wrong places.
 - Commit author is `0froq <sayhola@froq.me>` with no agent attribution.
-  froQ opens the PR by hand.
+  froQ opens the PR by hand, so no PR is created from here either.
 
 ## Upstream etiquette
 
@@ -205,15 +203,10 @@ Code lives only in froQ's forks or private branches. A draft PR to a fork's
 
 ## Toolchain
 
-- `mo` for repos, landing at `~/code/<owner>/<repo>`. npm CLIs via mise. No
-  SSH. Name the machine (Mini or Air).
-- Before taking work, read only the repo's line in `~/code/.sync/INDEX`.
-  Read the full snapshot only when `changed=yes` or froQ says he edited
-  locally.
-- Tests are silent. No audio.
-- External drafts go through `external-copy-polish` before delivery.
-- No school resources (education email, institution network) for
-  open-source or business work.
+Environment rules, including the worktree layout, are `froq-workbench`. One
+addition for this flow: before taking work on a repo, read only that repo's line
+in `~/code/.sync/INDEX`. Read the full snapshot only when `changed=yes` or froQ
+says he edited it locally.
 
 ## Boundaries
 
@@ -225,12 +218,6 @@ Code lives only in froQ's forks or private branches. A draft PR to a fork's
 - No mid-run reporting on an explore-and-fix. Report at the end.
 - No draft PRs from a fork to its own main.
 - No upstream issue mentions or `Fixes` in any commit message.
-- No forced single-commit squashes.
-- No PR template or description pasted into URL params.
-- No compare link with a sha, a tag, or a non-default branch as base.
-- No free-form PR structure when no template exists. The fallback skeleton
-  applies.
-- No restating the issue description in claim comments.
 - One PR solves one issue or implements one feature. Atomic, but not
   artificially small. Neighboring fixes belong together only when they share
   a root cause.

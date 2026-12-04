@@ -4,7 +4,7 @@ description: Polish external-facing copy that froQ will send himself, including 
 license: MIT
 metadata:
   author: froQ
-  version: "0.4.0"
+  version: "0.4.1"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -21,8 +21,8 @@ froQ will **personally send** the text to someone outside: email, GitHub or
 upstream issue/PR comments, PR descriptions, public short replies, form
 messages.
 
-A draft is not final copy, but it must still be sendable. If froQ has to
-rewrite it himself, the polish failed.
+A draft is not final copy. It still has to be sendable. If froQ has to rewrite
+it himself, the polish failed.
 
 ## Punctuation
 
@@ -70,7 +70,7 @@ The speaker has exactly two moves in a thread froQ does not own:
 1. **State the fact**, and say what would unblock it.
 2. **Claim the work**, in the first person future: `I'll open a PR for X.`
 
-Nothing else. In particular:
+A short thanks fits when the thread gave froQ something. Nothing else. In particular:
 
 - **Never offer to do work as a question.** `unless you want me to patch it`,
   `would you like me to open a PR`, `let me know if you'd like a fix`. These

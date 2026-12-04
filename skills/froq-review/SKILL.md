@@ -4,7 +4,7 @@ description: "Review a pull request, someone else's or the one you just wrote. C
 license: MIT
 metadata:
   author: froQ
-  version: "0.2.0"
+  version: "0.2.1"
   source: Hand-written from mattpocock/code-review, warpdotdev/review-pr, and addyosmani/code-review-and-quality methodology. https://github.com/0froq/skills-pack
 ---
 
@@ -117,8 +117,8 @@ PR unexamined.
 your own judgement. Anything in the diff the issue does not ask for is either
 part of the same root cause, or it comes out.
 
-The product is not a review to post. It is a finding list with severities, each
-entry ending as fixed or rejected with a reason. Zero findings is a normal answer
+The product is a finding list with severities, each entry ending as fixed or
+rejected with a reason. Zero findings is a normal answer
 for a small careful change, and inventing one to look thorough is the same
 failure as a padded PR body.
 

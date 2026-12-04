@@ -4,7 +4,7 @@ description: Draft a PR title and description for a GitHub repo, mainly upstream
 license: MIT
 metadata:
   author: froQ
-  version: "0.9.1"
+  version: "0.9.2"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -12,6 +12,23 @@ metadata:
 
 Draft PR titles and descriptions. froQ opens the PR from the web UI by hand.
 The agent produces the draft and links, never `gh pr create`.
+
+## Title
+
+The title ships with every PR. A body with no title leaves froQ writing the
+one line he cannot reconstruct from the diff, in a form the repo has to accept.
+
+- **Match the repo's history.** `git log --oneline -20 upstream/main`. If the
+  repo prefixes (`fix:`, `[bug]`), prefix. If it does not, introduce nothing.
+- **Name what the change does**, in the repo's own vocabulary. `Fix relative
+  source paths in the types build`, not `Fix build bug`.
+- **Imperative, sentence case, no trailing period**, one line, roughly under 70
+  characters.
+- **The issue title is a starting point, not the answer.** A title that
+  reports the symptom gets rewritten to name the change. When the issue title
+  already names the change, reuse it.
+- **Nothing else in it.** No `Fixes #N`, no template scaffolding, no agent
+  mention.
 
 ## Order: our shape first, template slots last
 
@@ -149,8 +166,7 @@ wrong:
 ```
 
 If the edits are substantial enough that the agent's text is only a starting
-point, drop the line. Saying an agent drafted text froQ rewrote is not honesty,
-it is noise.
+point, drop the line. Crediting an agent with text froQ rewrote is misleading.
 
 **Implementation.** Off by default. Added only when froQ says so. The review
 sentence is mandatory, because a claim about agent code without it reads as
@@ -245,22 +261,6 @@ Which tool depends on the job.
 Never add Playwright or any browser tool to the upstream repo's dependencies
 just to capture evidence. Either way, look at every capture before using it.
 
-## Title
-
-The title ships with every PR. A body with no title leaves froQ writing the
-one line he cannot reconstruct from the diff, in a form the repo has to accept.
-
-- **Match the repo's history.** `git log --oneline -20 upstream/main`. If the
-  repo prefixes (`fix:`, `[bug]`), prefix. If it does not, introduce nothing.
-- **Name what the change does**, in the repo's own vocabulary. `Fix relative
-  source paths in the types build`, not `Fix build bug`.
-- **Imperative, sentence case, no trailing period**, one line, roughly under 70
-  characters.
-- **The issue title is a starting point, not the answer.** A title that
-  reports the symptom gets rewritten to name the change. When the issue title
-  already names the change, reuse it.
-- **Nothing else in it.** No `Fixes #N`, no template scaffolding, no agent
-  mention.
 
 ## Body rules
 
@@ -283,8 +283,7 @@ one line he cannot reconstruct from the diff, in a form the repo has to accept.
   The body lives in the message, not in a file on disk: froQ copies it straight
   from the chat, and a path in `/tmp` adds a step nobody asked for. The link
   form lives in `froq-os-contrib`, under "Compare link".
-- Author stays `0froq <sayhola@froq.me>`. No agent attribution beyond the opt-in
-  claim above.
+- No agent attribution beyond the opt-in claim above. The author stays froQ.
 
 ## Boundaries
 
