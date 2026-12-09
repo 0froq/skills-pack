@@ -4,7 +4,7 @@ description: Polish external-facing copy that froQ will send himself, including 
 license: MIT
 metadata:
   author: froQ
-  version: "0.4.1"
+  version: "0.4.2"
   source: Hand-written. https://github.com/0froq/skills-pack
 ---
 
@@ -55,9 +55,10 @@ sentences instead.
 - **Claim-style comments.** Name the chosen option or impl status, say a PR
   is coming, thank when it fits. Rewrite per issue. Do not paste froQ's
   spoken phrasing verbatim.
-- **PR bodies.** Structure comes from the repo template, then a repo-owned
-  skeleton, then `froq-create-pr`'s fallback. This skill only governs how
-  the body reads.
+- **Issue and PR bodies.** Structure comes from `froq-create-issue` or
+  `froq-create-pr`. A repo template does not replace that. Keep a repo
+  field only when it is required, or when a check rejects the text without
+  it. This skill only governs how the body reads.
 
 ## Who is speaking, and to whom
 
@@ -159,10 +160,12 @@ spelling and capital starts as default. Occasional standalone lowercase or
 dropped apostrophe is fine. May name the proposal, say a PR is ready, thank
 when it fits. Never one frozen line.
 
-**B. PR description.** Structure from templates. Clear what/why plus how
-tested. Sparse connectors, sparse em dashes, colons only for same-sentence
-continuations or required template fields. Formal complete spelling is the
-default. `Fixes`/`Closes` only in the PR body, never in commits.
+**B. PR description.** Structure from `froq-create-pr`. Clear what/why plus
+how tested. Keep a repo template field only when it is required or a check
+rejects the PR without it. Sparse connectors, sparse em dashes, colons only
+for same-sentence continuations or those required fields. Formal complete
+spelling is the default. `Fixes`/`Closes` only in the PR body, never in
+commits.
 
 **C. Formal email.** Full spelling and grammar, clear structure. Polite
 open and close are fine when they carry meaning, and empty stock stacks are
