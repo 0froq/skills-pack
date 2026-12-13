@@ -4,7 +4,7 @@ description: "Explain code, architecture, a PR, an issue or a bug to froQ: one d
 license: MIT
 metadata:
   author: froQ
-  version: "0.2.1"
+  version: "0.3.0"
   source: "Hand-written from froQ's reading preferences. Fitted on voidzero-dev/void#889, #897 and #904, after reading cursor/plugins pstack why/how/teach. https://github.com/0froq/skills-pack"
 ---
 
@@ -33,6 +33,19 @@ context.
 
 Skip what the conversation shows he already knows. Put the depth where the
 question is. Read both from what he wrote, never quiz him.
+
+## Start with the situation
+
+Open on the case, not on the mechanism: who does what, what they see now, what
+they wanted instead. Two sentences are enough. A mechanism raised before its
+case has nothing to attach to, and every name inside it arrives as jargon he has
+to decode before he can follow anything.
+
+A name that is the subject of the question does appear, but never bare. When he
+asks about a specific option or function (`reload: false`, `action()`), the name
+follows the thing it changes, in one clause: 「提交之后整页重来，`reload: false`
+就是关掉这一步的开关」. The depth rule bans names that are not the subject, not
+the subject carrying one clause of what it does.
 
 ## Depth: one axis, three settings
 
